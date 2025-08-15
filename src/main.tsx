@@ -3,12 +3,16 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
 import { SidebarProvider} from "./components/ui/sidebar.tsx";
+import { BrowserRouter } from "react-router";
+import { Toaster } from "sonner";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
+    <BrowserRouter>
     <SidebarProvider>
-      
+<Toaster />
       <App />
     </SidebarProvider>
+    </BrowserRouter>
   </StrictMode>
 );

@@ -1,13 +1,15 @@
 import { createColumnHelper, flexRender, getCoreRowModel, useReactTable, type ColumnDef } from "@tanstack/react-table";
-import type { OrganizationsType } from "../types/organizationsType";
+import type { OrganizationsType, OrganizationUserType } from "../types/organizationsType";
 import TableButtons from "./tableButtons";
 import { AddUserDialog } from "./addUserDialog";
 
 type OrgTableType = {
-    props: OrganizationsType[]
+    org: OrganizationsType[],
+    user: OrganizationUserType[],
+    assoc: (user: number, orgId: number, users: OrganizationUserType[]) => void
 }
 
-const OrganizationsTable = (props: { props: OrganizationsType[] }) => {
+const OrganizationsTable = (props:OrgTableType ) => {
 
     const columnHelper = createColumnHelper<OrganizationsType>()
 
@@ -21,19 +23,22 @@ const OrganizationsTable = (props: { props: OrganizationsType[] }) => {
             header: () => 'Nombre',
             cell: info => info.renderValue()
         }),
-        columnHelper.display({
-            id: 'action',
+        columnHelper.accessor('id',{
+            id: "actions",
             header: () => 'Actions',
-            cell: () => <TableButtons/>,    
+            cell: (info) => {
+                console.log(info.row.original)
+            return (<TableButtons 
+            // org={props.org[Number(info.renderValue())]}
+            org={props.org}
+            assoc={props.assoc}
+            orgunique={info.row.original}
+            users={props.user} /> ) }
         }),
-
-
-
-
     ]
 
     const table = useReactTable<OrganizationsType>({
-        data: props.props,
+        data: props.org,
         columns,
         getCoreRowModel: getCoreRowModel(),
     })

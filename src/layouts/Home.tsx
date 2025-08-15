@@ -1,3 +1,4 @@
+import { Outlet } from "react-router-dom";
 import NavBar from "../components/navBar";
 import OrganizationsList from "../components/organizationsList";
 import SideBar from "../components/sideBar";
@@ -11,7 +12,7 @@ const HomePage = () => {
             <SideBar/>
             <div className="w-full ">
                 <NavBar/>
-                <OrganizationsList/>
+                <Outlet />
             </div>
 
         </div>

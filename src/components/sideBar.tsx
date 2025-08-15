@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import {
   Sidebar,
   SidebarContent,
@@ -35,8 +36,13 @@ const SideBar = () => {
             <SidebarMenu className="text-[#C3C0C0]">
               <SidebarMenuItem>
                 <SidebarMenuButton asChild>
-                  <a>
+                  <Link to="/">
                     <span>Organizations</span>
+                  </Link>
+                </SidebarMenuButton>
+                <SidebarMenuButton asChild>
+                  <a href="/users">
+                    <span>Users</span>
                   </a>
                 </SidebarMenuButton>
               </SidebarMenuItem>
