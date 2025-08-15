@@ -1,31 +1,35 @@
-import { useState } from "react"
-import { OrganizationsResponse } from "../lib/organizationsData"
-import type { OrganizationsType } from "../types/organizationsType"
-import { useOrganizations } from "../customHooks/useOrganizations"
+
+import { useOrganizations } from "../hooks/useOrganizations"
 import OrganizationsTable from "./organizationsTable"
 
 const OrganizationsList = () =>{
 
-    const {AddUserOrganization, organizations,getUsersOrg } = useOrganizations()
+    const { organizations } = useOrganizations()
 
 return(
-    <div>
-        <div className="flex justify-between">
-            <h2>Organizations List</h2>
+    <div   className="bg-[#F0F0F0] h-full">
+        <div className="flex justify-between mx-5 pt-4 tex">
+            <h2 className="text-xl uppercase font-medium">Organizations List</h2>
             <p>Admin/Organization List</p>
         </div>
         
         <div>
 
         </div>
-        <div className="flex justify-between mx-4">
-            <h2>organizations</h2>
-            <button onClick={() => getUsersOrg()}  >mostrar usuarios</button>
+        <div className="border mx-16 my-9 shadow-xl rounded-md" >
+
+        <div className="flex justify-between mx-8 my-5">
+            <h2 className="text-xl font-semibold">organizations</h2>
+            {/* <button onClick={() => getUsersOrg()}  >mostrar usuarios</button> */}
+            <div>
             <input type="text" placeholder="Ingrese texto" />
+            <button>Add Org</button>
+            </div>
         </div>
             
             <OrganizationsTable props={organizations}/>
 
+        </div>
         
 
     </div>

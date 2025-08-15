@@ -1,14 +1,53 @@
+import {
+  Sidebar,
+  SidebarContent,
 
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
 
-const SideBar = () =>{
+} from "./ui/sidebar";
 
-return(
-    <div className=" h-full bg-blue-400 p-4">
+ import sideBarImg from "@/assets/admin-panel.png"
+
+const SideBar = () => {
+  return (
+    // <div className=" h-full bg-blue-400 p-4">
+
+    //     <p>Organizations</p>
+    // </div>
+    <Sidebar collapsible="offcanvas">
+      <SidebarHeader className="bg-[#2A3042] flex  items-center" >
         
-        <p>Organizations</p>
-    </div>
-)
-}
+        <img src={sideBarImg} alt="" className="w-24"/>
 
+        
+      </SidebarHeader>
+      <SidebarContent className="bg-[#2A3042]" >
+        
+        <SidebarGroup>
+          <SidebarGroupLabel className="text-[#C3C0C0]">Menu</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu className="text-[#C3C0C0]">
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <a>
+                    <span>Organizations</span>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      
+    </Sidebar>
+  
+  );
+};
 
 export default SideBar;

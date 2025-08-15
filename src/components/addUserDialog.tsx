@@ -1,8 +1,6 @@
 import { useState, type ReactNode } from "react"
-import { Button } from "./ui/button"
 import {
     Dialog,
-    DialogClose,
     DialogContent,
     DialogDescription,
     DialogFooter,
@@ -12,8 +10,8 @@ import {
 } from "./ui/card"
 import { Input } from "./ui/input"
 import { Label } from "./ui/label"
-import type { OrganizationsType, OrganizationUserType } from "../types/organizationsType"
-import { useOrganizations } from "../customHooks/useOrganizations"
+import type {  OrganizationUserType } from "../types/organizationsType"
+
 import { useForm, type SubmitHandler } from "react-hook-form"
 
 interface AddUserProps {

@@ -8,11 +8,11 @@ const TableButtons = () => {
     return (
         <div className="flex justify-center gap-3">
 
-            <Button variant="default">Users</Button>
-            <Button variant="secondary">Update</Button>
-            <AddUserDialog >
+            <Button className="bg-[#007BFF] rounded-[35px] text-[10px] font-semibold h-8">** Users</Button>
+            <Button className="bg-[#007BFF] rounded-[35px] text-[10px] font-semibold h-8">Update</Button>
+            {/* <AddUserDialog >
                 <Button variant="outline">Add User</Button>
-            </AddUserDialog>
+            </AddUserDialog> */}
             <Button variant="destructive">Delete</Button>
 
         </div>

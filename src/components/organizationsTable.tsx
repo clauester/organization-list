@@ -39,13 +39,13 @@ const OrganizationsTable = (props: { props: OrganizationsType[] }) => {
     })
 
     return (
-        <div className="w-full">
+        <div className="w-full mb-3">
             <table className="w-full text-center">
-                <thead>
+                <thead className="bg-[#2A3042]">
                     {table.getHeaderGroups().map(headerGroup => (
-                        <tr key={headerGroup.id}>
+                        <tr key={headerGroup.id}  >
                             {headerGroup.headers.map(header => (
-                                <th key={header.id}>
+                                <th key={header.id} className="p-2.5 text-white ">
 
                                     {header.isPlaceholder ? null : flexRender(header.column.columnDef.header, header.getContext())}
 
@@ -57,10 +57,10 @@ const OrganizationsTable = (props: { props: OrganizationsType[] }) => {
                 </thead>
                 <tbody>
                     {table.getRowModel().rows.map(row => (
-                        <tr key={row.id}>
+                        <tr key={row.id} className="border-b">
 
                             {row.getVisibleCells().map(cell => (
-                                <td key={cell.id}>
+                                <td key={cell.id} className="p-3">
                                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                 </td>
                             ))}
